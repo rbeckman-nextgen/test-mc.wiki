@@ -41,7 +41,7 @@ yet, this will hopefully give you a clue. Sometimes that's all we need.
 The basic structure:
 
 -   [A way to think about
-    Mirth](A-way-to-think-about-Mirth_4358188.html)
+    Mirth](A-way-to-think-about-Mirth)
 -   Setup
 -   Simple message receive/send
 -   Basic structure of Mirth
