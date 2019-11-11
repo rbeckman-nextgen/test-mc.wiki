@@ -1,0 +1,316 @@
+<channel>
+  <id>05fb5744-4659-49e7-8c3c-5bcec72a587f</id>
+  <name>foobar mod outbound  MSH</name>
+  <description>We need to modify fields in the MSH segment for Foobar SIU messages.</description>
+  <enabled>true</enabled>
+  <version>2.2.1.5861</version>
+  <lastModified>
+    <time>1370298412652</time>
+    <timezone>America/Chicago</timezone>
+  </lastModified>
+  <revision>2</revision>
+  <sourceConnector>
+    <name>sourceConnector</name>
+    <properties>
+      <property name="DataType">File Reader</property>
+      <property name="FTPAnonymous">1</property>
+      <property name="autoDelete">1</property>
+      <property name="binary">0</property>
+      <property name="charsetEncoding">DEFAULT_ENCODING</property>
+      <property name="checkFileAge">1</property>
+      <property name="fileAge">1000</property>
+      <property name="fileFilter">*.phr.hl7</property>
+      <property name="host">C:/MIK/foobar/out</property>
+      <property name="ignoreDot">1</property>
+      <property name="moveToDirectory"></property>
+      <property name="moveToErrorDirectory">C:/MIK/foobar/error</property>
+      <property name="moveToPattern"></property>
+      <property name="passive">1</property>
+      <property name="password">anonymous</property>
+      <property name="pollingFrequency">1000</property>
+      <property name="pollingType">interval</property>
+      <property name="processBatchFiles">0</property>
+      <property name="regex">0</property>
+      <property name="scheme">file</property>
+      <property name="secure">1</property>
+      <property name="sortAttribute">date</property>
+      <property name="timeout">10000</property>
+      <property name="username">anonymous</property>
+      <property name="validateConnections">1</property>
+    </properties>
+    <transformer>
+      <steps/>
+      <inboundProtocol>HL7V2</inboundProtocol>
+      <outboundProtocol>HL7V2</outboundProtocol>
+      <inboundProperties>
+        <property name="convertLFtoCR">true</property>
+        <property name="handleRepetitions">false</property>
+        <property name="handleSubcomponents">false</property>
+        <property name="stripNamespaces">true</property>
+        <property name="useStrictParser">false</property>
+        <property name="useStrictValidation">false</property>
+      </inboundProperties>
+      <outboundProperties>
+        <property name="convertLFtoCR">true</property>
+        <property name="handleRepetitions">false</property>
+        <property name="handleSubcomponents">false</property>
+        <property name="stripNamespaces">true</property>
+        <property name="useStrictParser">false</property>
+        <property name="useStrictValidation">false</property>
+      </outboundProperties>
+    </transformer>
+    <filter>
+      <rules/>
+    </filter>
+    <transportName>File Reader</transportName>
+    <mode>SOURCE</mode>
+    <enabled>true</enabled>
+    <version>2.2.1.5861</version>
+  </sourceConnector>
+  <destinationConnectors>
+    <connector>
+      <name>Destination 1</name>
+      <properties>
+        <property name="DataType">File Writer</property>
+        <property name="FTPAnonymous">1</property>
+        <property name="binary">0</property>
+        <property name="charsetEncoding">DEFAULT_ENCODING</property>
+        <property name="errorOnExists">1</property>
+        <property name="host">C:/MIK/foobar/out2</property>
+        <property name="outputAppend">0</property>
+        <property name="outputPattern">${ORIGINALNAME}</property>
+        <property name="passive">1</property>
+        <property name="password">anonymous</property>
+        <property name="scheme">file</property>
+        <property name="secure">1</property>
+        <property name="template">${message.encodedData}
+
+</property>
+        <property name="temporary">0</property>
+        <property name="timeout">10000</property>
+        <property name="username">anonymous</property>
+        <property name="validateConnections">1</property>
+      </properties>
+      <transformer>
+        <steps>
+          <step>
+            <sequenceNumber>0</sequenceNumber>
+            <name>declare tmp</name>
+            <script>var tmp = msg</script>
+            <type>JavaScript</type>
+            <data class="map">
+              <entry>
+                <string>Script</string>
+                <string>var tmp = msg</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>1</sequenceNumber>
+            <name>MSH - MSH.3 (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;] = validate(&quot;&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;]</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>2</sequenceNumber>
+            <name>Message Header - Sending Application - Entity Identifier (MSH.3.1) (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;][&apos;MSH.3.1&apos;] = validate(&quot;source_entity&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;source_entity&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;][&apos;MSH.3.1&apos;]</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>3</sequenceNumber>
+            <name>Message Header - Sending Facility - Entity Identifier (MSH.4.1) (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.4&apos;][&apos;MSH.4.1&apos;] = validate(&quot;sending_fac_entity_identifier&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;sending_fac_entity_identifier&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.4&apos;][&apos;MSH.4.1&apos;]</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>4</sequenceNumber>
+            <name>Message Header - Receiving Application (MSH.5) (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;] = validate(&quot;&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;]</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>5</sequenceNumber>
+            <name>Message Header - Receiving Application - Entity Identifier (MSH.5.1) (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;][&apos;MSH.5.1&apos;] = validate(&quot;rcv_app_entity_identifier&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;rcv_app_entity_identifier&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;][&apos;MSH.5.1&apos;]</string>
+              </entry>
+            </data>
+          </step>
+          <step>
+            <sequenceNumber>6</sequenceNumber>
+            <name>MSH - MSH.6 - MSH.6.1 (out)</name>
+            <script>tmp[&apos;MSH&apos;][&apos;MSH.6&apos;][&apos;MSH.6.1&apos;] = validate(&quot;rcv_fac_entity_identifier&quot;, &apos;&apos;, new Array());</script>
+            <type>Message Builder</type>
+            <data class="map">
+              <entry>
+                <string>DefaultValue</string>
+                <string></string>
+              </entry>
+              <entry>
+                <string>RegularExpressions</string>
+                <list/>
+              </entry>
+              <entry>
+                <string>Mapping</string>
+                <string>&quot;rcv_fac_entity_identifier&quot;</string>
+              </entry>
+              <entry>
+                <string>Variable</string>
+                <string>tmp[&apos;MSH&apos;][&apos;MSH.6&apos;][&apos;MSH.6.1&apos;]</string>
+              </entry>
+            </data>
+          </step>
+        </steps>
+        <inboundTemplate encoding="base64">TVNIfF5+XCZ8YWJjZF5lZmdoXmlqa2x8bW5vcHxnb2JibGVkeWdvb2t8fDIwMTMwNjAzMTU1NTI4
+fHxTSVVeUzE0fDE4NjQxfFB8Mi4zfHx8fE5FDVNDSHw0OTAzOTReNDkwMzk0fDQ5MDM5NF40OTAz
+OTR8fHx8fFJFTU9URSBJQ00gQ0hFQ0t8UkVNT1RFIElDTSBDSEVDS3wxNXxtfF5eOTAwXjIwMTMw
+NjAxMDgwMDAwXjIwMTMwNjAxMDgxNTAwfHx8fHxeY3RhbGxleXx8fHxeY3RhbGxleXx8fHx8Qm9v
+a2VkXkFycml2ZWQNTlRFfHxBcHBvaW50bWVudCBOb3Rlc3xQcm90ZWN0YSBYVCBDUlQtRCBJQ0Qg
+SUNNICAvL1dDVA1QSUR8MXw3MDcwM3w3MDcwM3wyMjI3fExhc3ReRmlyc3ReTXx8MTk1MDAzMTR8
+Rnx8Q2F1Y2FzaWFufDUwMSBOZXcgWW9yayBBdmVeXkNoaWNhZ29eSUxeNjI1NTVeVVNBfHwoMzEy
+KTU1NS0xMjEyXkhvbWVeXm5vbmVeXjMxMl41NTUxMzEzXl5Ib21lfHxFbmdsaXNofFdpZG93ZWR8
+fHw5OTktOTktOTk5OXx8fE5vbiBIaXNwYW5pYyBvciBMYXRpbm98fHx8fHx8fE4NUFYxfDF8T3xe
+Xl4zMTM2Xl5eXl5IT01FfHx8fDI4XkRyTGFzdF5EckZpcnN0Xl5NRF5eXl4mJlVQSU58fHx8fHx8
+fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8NDkwMzk0DVJHU3wxfFV8NDkwMzk0
+DUFJTHwxfHxeXl4zMTM2fFBsYWNlIG9mIFNlcnZpY2UNQUlQfDF8fDI4XkRyTGFzdF5EckZpcnN0
+Xl5NRHxEb2N0b3J8fDIwMTMwNjAxMDgwMDAwfHx8MTV8bWludXRlcw==</inboundTemplate>
+        <outboundTemplate encoding="base64"></outboundTemplate>
+        <inboundProtocol>HL7V2</inboundProtocol>
+        <outboundProtocol>HL7V2</outboundProtocol>
+        <inboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </inboundProperties>
+        <outboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </outboundProperties>
+      </transformer>
+      <filter>
+        <rules/>
+      </filter>
+      <transportName>File Writer</transportName>
+      <mode>DESTINATION</mode>
+      <enabled>true</enabled>
+      <version>2.2.1.5861</version>
+    </connector>
+  </destinationConnectors>
+  <properties>
+    <property name="clearGlobalChannelMap">true</property>
+    <property name="dont_store_filtered">false</property>
+    <property name="encryptData">false</property>
+    <property name="error_messages_only">false</property>
+    <property name="initialState">started</property>
+    <property name="max_message_age">30</property>
+    <property name="store_messages">true</property>
+    <property name="synchronous">true</property>
+    <property name="transactional">false</property>
+  </properties>
+  <preprocessingScript>// Modify the message variable below to pre process data
+return message;</preprocessingScript>
+  <postprocessingScript>// This script executes once after a message has been processed
+return;</postprocessingScript>
+  <deployScript>// This script executes once when the channel is deployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</deployScript>
+  <shutdownScript>// This script executes once when the channel is undeployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</shutdownScript>
+</channel>

@@ -1,0 +1,441 @@
+<channel>
+  <id>8aa69059-daee-4c10-ae6d-f9aadb25c84e</id>
+  <name>Modify MSH segment</name>
+  <description>We need to modify fields in the MSH segment for Phreesia SIU and ADT messages. The message types need dropped in different folders.</description>
+  <enabled>true</enabled>
+  <version>2.2.1.5861</version>
+  <lastModified>
+    <time>1370527982850</time>
+    <timezone>America/Chicago</timezone>
+  </lastModified>
+  <revision>1</revision>
+  <sourceConnector>
+    <name>sourceConnector</name>
+    <properties>
+      <property name="DataType">File Reader</property>
+      <property name="FTPAnonymous">1</property>
+      <property name="autoDelete">1</property>
+      <property name="binary">0</property>
+      <property name="charsetEncoding">DEFAULT_ENCODING</property>
+      <property name="checkFileAge">1</property>
+      <property name="fileAge">1000</property>
+      <property name="fileFilter">*.phr.hl7</property>
+      <property name="host">C:/MIK/phreesia/out</property>
+      <property name="ignoreDot">1</property>
+      <property name="moveToDirectory"></property>
+      <property name="moveToErrorDirectory">C:/MIK/phreesia/error</property>
+      <property name="moveToPattern"></property>
+      <property name="passive">1</property>
+      <property name="password">anonymous</property>
+      <property name="pollingFrequency">1000</property>
+      <property name="pollingType">interval</property>
+      <property name="processBatchFiles">0</property>
+      <property name="regex">0</property>
+      <property name="scheme">file</property>
+      <property name="secure">1</property>
+      <property name="sortAttribute">date</property>
+      <property name="timeout">10000</property>
+      <property name="username">anonymous</property>
+      <property name="validateConnections">1</property>
+    </properties>
+    <transformer>
+      <steps>
+        <step>
+          <sequenceNumber>0</sequenceNumber>
+          <name>declare tmp</name>
+          <script>var tmp = msg</script>
+          <type>JavaScript</type>
+          <data class="map">
+            <entry>
+              <string>Script</string>
+              <string>var tmp = msg</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>1</sequenceNumber>
+          <name>MSH - MSH.3 (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;] = validate(&quot;&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;&quot;</string>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;]</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>2</sequenceNumber>
+          <name>Message Header - Sending Application - Entity Identifier (MSH.3.1) (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;][&apos;MSH.3.1&apos;] = validate(&quot;SLHV&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;SLHV&quot;</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.3&apos;][&apos;MSH.3.1&apos;]</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>3</sequenceNumber>
+          <name>Message Header - Sending Facility - Entity Identifier (MSH.4.1) (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.4&apos;][&apos;MSH.4.1&apos;] = validate(&quot;Centricity&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;Centricity&quot;</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.4&apos;][&apos;MSH.4.1&apos;]</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>4</sequenceNumber>
+          <name>Message Header - Receiving Application (MSH.5) (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;] = validate(&quot;&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;&quot;</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;]</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>5</sequenceNumber>
+          <name>Message Header - Receiving Application - Entity Identifier (MSH.5.1) (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;][&apos;MSH.5.1&apos;] = validate(&quot;Phreesia&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;Phreesia&quot;</string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.5&apos;][&apos;MSH.5.1&apos;]</string>
+            </entry>
+          </data>
+        </step>
+        <step>
+          <sequenceNumber>6</sequenceNumber>
+          <name>MSH - MSH.6 - MSH.6.1 (out)</name>
+          <script>tmp[&apos;MSH&apos;][&apos;MSH.6&apos;][&apos;MSH.6.1&apos;] = validate(&quot;Phreesia&quot;, &apos;&apos;, new Array());</script>
+          <type>Message Builder</type>
+          <data class="map">
+            <entry>
+              <string>DefaultValue</string>
+              <string></string>
+            </entry>
+            <entry>
+              <string>RegularExpressions</string>
+              <list/>
+            </entry>
+            <entry>
+              <string>Mapping</string>
+              <string>&quot;Phreesia&quot;</string>
+            </entry>
+            <entry>
+              <string>Variable</string>
+              <string>tmp[&apos;MSH&apos;][&apos;MSH.6&apos;][&apos;MSH.6.1&apos;]</string>
+            </entry>
+          </data>
+        </step>
+      </steps>
+      <inboundTemplate encoding="base64">TVNIfF5+XCZ8c2xodnx8cGhyZWVzaWFfZXhwb3J0XnBocmVlc2lhX2V4cG9ydF5HVUlEfHwyMDEz
+MDYwMzE1NTUyOHx8U0lVXlMxNHwxODY0MXxQfDIuM3x8fHxORQ1TQ0h8NDkwMzk0XjQ5MDM5NHw0
+OTAzOTReNDkwMzk0fHx8fHxSRU1PVEUgSUNNIENIRUNLfFJFTU9URSBJQ00gQ0hFQ0t8MTV8bXxe
+XjkwMF4yMDEzMDYwMTA4MDAwMF4yMDEzMDYwMTA4MTUwMHx8fHx8XmN0YWxsZXl8fHx8XmN0YWxs
+ZXl8fHx8fEJvb2tlZF5BcnJpdmVkDU5URXx8QXBwb2ludG1lbnQgTm90ZXN8UHJvdGVjdGEgWFQg
+Q1JULUQgSUNEIElDTSAgLy9XQ1QNUElEfDF8NzA3MDN8NzA3MDN8MjIyN3xHYXNraWxsXkZyZWRh
+Xk18fDE5NTAwMzE0fEZ8fENhdWNhc2lhbnw1MDEgTWlhbWkgQXZlXl5BTFRPTl5JTF42MjAwMl5V
+U0F8TUFESXwoNjE4KTIwOC03NzE3Q0hvbWVeSG9tZV5ebm9uZV5eNjE4XjIwODc3MTdeXkhvbWV8
+fEVuZ2xpc2h8V2lkb3dlZHx8fDM1OC00Ni0zODMzfHx8Tm9uIEhpc3BhbmljIG9yIExhdGlub3x8
+fHx8fHx8Tg1QVjF8MXxPfF5eXjMxMzZeXl5eXkhPTUV8fHx8MjheUkFNQURBTl5SQUZJUV5eTURe
+Xl5eJiZVUElOfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fDQ5MDM5
+NA1SR1N8MXxVfDQ5MDM5NA1BSUx8MXx8Xl5eMzEzNnxQbGFjZSBvZiBTZXJ2aWNlDUFJUHwxfHwy
+OF5SQU1BREFOXlJBRklRXl5NRHxEb2N0b3J8fDIwMTMwNjAxMDgwMDAwfHx8MTV8bWludXRlcw==
+</inboundTemplate>
+      <outboundTemplate encoding="base64"></outboundTemplate>
+      <inboundProtocol>HL7V2</inboundProtocol>
+      <outboundProtocol>HL7V2</outboundProtocol>
+      <inboundProperties>
+        <property name="convertLFtoCR">true</property>
+        <property name="handleRepetitions">false</property>
+        <property name="handleSubcomponents">false</property>
+        <property name="stripNamespaces">true</property>
+        <property name="useStrictParser">false</property>
+        <property name="useStrictValidation">false</property>
+      </inboundProperties>
+      <outboundProperties>
+        <property name="convertLFtoCR">true</property>
+        <property name="handleRepetitions">false</property>
+        <property name="handleSubcomponents">false</property>
+        <property name="stripNamespaces">true</property>
+        <property name="useStrictParser">false</property>
+        <property name="useStrictValidation">false</property>
+      </outboundProperties>
+    </transformer>
+    <filter>
+      <rules/>
+    </filter>
+    <transportName>File Reader</transportName>
+    <mode>SOURCE</mode>
+    <enabled>true</enabled>
+    <version>2.2.1.5861</version>
+  </sourceConnector>
+  <destinationConnectors>
+    <connector>
+      <name>SIU dest filter</name>
+      <properties>
+        <property name="DataType">File Writer</property>
+        <property name="FTPAnonymous">1</property>
+        <property name="binary">0</property>
+        <property name="charsetEncoding">DEFAULT_ENCODING</property>
+        <property name="errorOnExists">0</property>
+        <property name="host">C:/MIK/phreesia/out2/siu</property>
+        <property name="outputAppend">1</property>
+        <property name="outputPattern">${ORIGINALNAME}</property>
+        <property name="passive">1</property>
+        <property name="password">anonymous</property>
+        <property name="scheme">file</property>
+        <property name="secure">1</property>
+        <property name="template">${message.encodedData}</property>
+        <property name="temporary">0</property>
+        <property name="timeout">10000</property>
+        <property name="username">anonymous</property>
+        <property name="validateConnections">1</property>
+      </properties>
+      <transformer>
+        <steps/>
+        <inboundTemplate encoding="base64">TVNIfF5+XCZ8c2xodnx8cGhyZWVzaWFfZXhwb3J0XnBocmVlc2lhX2V4cG9ydF5HVUlEfHwyMDEz
+MDYwMzE1NTUyOHx8U0lVXlMxNHwxODY0MXxQfDIuM3x8fHxORQ1TQ0h8NDkwMzk0XjQ5MDM5NHw0
+OTAzOTReNDkwMzk0fHx8fHxSRU1PVEUgSUNNIENIRUNLfFJFTU9URSBJQ00gQ0hFQ0t8MTV8bXxe
+XjkwMF4yMDEzMDYwMTA4MDAwMF4yMDEzMDYwMTA4MTUwMHx8fHx8XmN0YWxsZXl8fHx8XmN0YWxs
+ZXl8fHx8fEJvb2tlZF5BcnJpdmVkDU5URXx8QXBwb2ludG1lbnQgTm90ZXN8UHJvdGVjdGEgWFQg
+Q1JULUQgSUNEIElDTSAgLy9XQ1QNUElEfDF8NzA3MDN8NzA3MDN8MjIyN3xHYXNraWxsXkZyZWRh
+Xk18fDE5NTAwMzE0fEZ8fENhdWNhc2lhbnw1MDEgTWlhbWkgQXZlXl5BTFRPTl5JTF42MjAwMl5V
+U0F8TUFESXwoNjE4KTIwOC03NzE3Q0hvbWVeSG9tZV5ebm9uZV5eNjE4XjIwODc3MTdeXkhvbWV8
+fEVuZ2xpc2h8V2lkb3dlZHx8fDM1OC00Ni0zODMzfHx8Tm9uIEhpc3BhbmljIG9yIExhdGlub3x8
+fHx8fHx8Tg1QVjF8MXxPfF5eXjMxMzZeXl5eXkhPTUV8fHx8MjheUkFNQURBTl5SQUZJUV5eTURe
+Xl5eJiZVUElOfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fDQ5MDM5
+NA1SR1N8MXxVfDQ5MDM5NA1BSUx8MXx8Xl5eMzEzNnxQbGFjZSBvZiBTZXJ2aWNlDUFJUHwxfHwy
+OF5SQU1BREFOXlJBRklRXl5NRHxEb2N0b3J8fDIwMTMwNjAxMDgwMDAwfHx8MTV8bWludXRlcw==
+</inboundTemplate>
+        <outboundTemplate encoding="base64"></outboundTemplate>
+        <inboundProtocol>HL7V2</inboundProtocol>
+        <outboundProtocol>HL7V2</outboundProtocol>
+        <inboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </inboundProperties>
+        <outboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </outboundProperties>
+      </transformer>
+      <filter>
+        <rules>
+          <rule>
+            <sequenceNumber>0</sequenceNumber>
+            <name>if MSH.9 = SIU then true</name>
+            <data class="map">
+              <entry>
+                <string>Script</string>
+                <string>if (msg[&apos;MSH&apos;][&apos;MSH.9&apos;][&apos;MSH.9.1&apos;].toString()== &quot;SIU&quot;) {
+	return true;
+} else {
+	return false;
+}</string>
+              </entry>
+            </data>
+            <type>JavaScript</type>
+            <script>if (msg[&apos;MSH&apos;][&apos;MSH.9&apos;][&apos;MSH.9.1&apos;].toString()== &quot;SIU&quot;) {
+	return true;
+} else {
+	return false;
+}</script>
+            <operator>NONE</operator>
+          </rule>
+        </rules>
+      </filter>
+      <transportName>File Writer</transportName>
+      <mode>DESTINATION</mode>
+      <enabled>true</enabled>
+      <version>2.2.1.5861</version>
+    </connector>
+    <connector>
+      <name>ADT dest filter</name>
+      <properties>
+        <property name="DataType">File Writer</property>
+        <property name="FTPAnonymous">1</property>
+        <property name="binary">0</property>
+        <property name="charsetEncoding">DEFAULT_ENCODING</property>
+        <property name="directory"></property>
+        <property name="errorOnExists">1</property>
+        <property name="host">C:/MIK/phreesia/out2/adt</property>
+        <property name="outputAppend">0</property>
+        <property name="outputPattern">${ORIGINALNAME}</property>
+        <property name="passive">1</property>
+        <property name="password">anonymous</property>
+        <property name="scheme">file</property>
+        <property name="secure">1</property>
+        <property name="template">${message.encodedData}
+</property>
+        <property name="temporary">0</property>
+        <property name="timeout">10000</property>
+        <property name="username">anonymous</property>
+        <property name="validateConnections">1</property>
+      </properties>
+      <transformer>
+        <steps/>
+        <inboundTemplate encoding="base64">TVNIfF5+XCZ8c2xodnx8cGhyZWVzaWFfZXhwb3J0XnBocmVlc2lhX2V4cG9ydF5HVUlEfHwyMDEz
+MDYwMzE1NTUyOHx8U0lVXlMxNHwxODY0MXxQfDIuM3x8fHxORQ1TQ0h8NDkwMzk0XjQ5MDM5NHw0
+OTAzOTReNDkwMzk0fHx8fHxSRU1PVEUgSUNNIENIRUNLfFJFTU9URSBJQ00gQ0hFQ0t8MTV8bXxe
+XjkwMF4yMDEzMDYwMTA4MDAwMF4yMDEzMDYwMTA4MTUwMHx8fHx8XmN0YWxsZXl8fHx8XmN0YWxs
+ZXl8fHx8fEJvb2tlZF5BcnJpdmVkDU5URXx8QXBwb2ludG1lbnQgTm90ZXN8UHJvdGVjdGEgWFQg
+Q1JULUQgSUNEIElDTSAgLy9XQ1QNUElEfDF8NzA3MDN8NzA3MDN8MjIyN3xHYXNraWxsXkZyZWRh
+Xk18fDE5NTAwMzE0fEZ8fENhdWNhc2lhbnw1MDEgTWlhbWkgQXZlXl5BTFRPTl5JTF42MjAwMl5V
+U0F8TUFESXwoNjE4KTIwOC03NzE3Q0hvbWVeSG9tZV5ebm9uZV5eNjE4XjIwODc3MTdeXkhvbWV8
+fEVuZ2xpc2h8V2lkb3dlZHx8fDM1OC00Ni0zODMzfHx8Tm9uIEhpc3BhbmljIG9yIExhdGlub3x8
+fHx8fHx8Tg1QVjF8MXxPfF5eXjMxMzZeXl5eXkhPTUV8fHx8MjheUkFNQURBTl5SQUZJUV5eTURe
+Xl5eJiZVUElOfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fDQ5MDM5
+NA1SR1N8MXxVfDQ5MDM5NA1BSUx8MXx8Xl5eMzEzNnxQbGFjZSBvZiBTZXJ2aWNlDUFJUHwxfHwy
+OF5SQU1BREFOXlJBRklRXl5NRHxEb2N0b3J8fDIwMTMwNjAxMDgwMDAwfHx8MTV8bWludXRlcw==
+</inboundTemplate>
+        <outboundTemplate encoding="base64"></outboundTemplate>
+        <inboundProtocol>HL7V2</inboundProtocol>
+        <outboundProtocol>HL7V2</outboundProtocol>
+        <inboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </inboundProperties>
+        <outboundProperties>
+          <property name="convertLFtoCR">true</property>
+          <property name="handleRepetitions">false</property>
+          <property name="handleSubcomponents">false</property>
+          <property name="stripNamespaces">true</property>
+          <property name="useStrictParser">false</property>
+          <property name="useStrictValidation">false</property>
+        </outboundProperties>
+      </transformer>
+      <filter>
+        <rules>
+          <rule>
+            <sequenceNumber>0</sequenceNumber>
+            <name>If MSH.9 = ADT then true</name>
+            <data class="map">
+              <entry>
+                <string>Script</string>
+                <string>if (msg[&apos;MSH&apos;][&apos;MSH.9&apos;][&apos;MSH.9.1&apos;].toString()== &quot;ADT&quot;) {
+	return true;
+} else {
+	return false;
+}</string>
+              </entry>
+            </data>
+            <type>JavaScript</type>
+            <script>if (msg[&apos;MSH&apos;][&apos;MSH.9&apos;][&apos;MSH.9.1&apos;].toString()== &quot;ADT&quot;) {
+	return true;
+} else {
+	return false;
+}</script>
+            <operator>NONE</operator>
+          </rule>
+        </rules>
+      </filter>
+      <transportName>File Writer</transportName>
+      <mode>DESTINATION</mode>
+      <enabled>true</enabled>
+      <version>2.2.1.5861</version>
+    </connector>
+  </destinationConnectors>
+  <properties>
+    <property name="clearGlobalChannelMap">true</property>
+    <property name="dont_store_filtered">false</property>
+    <property name="encryptData">false</property>
+    <property name="error_messages_only">false</property>
+    <property name="initialState">started</property>
+    <property name="max_message_age">30</property>
+    <property name="store_messages">true</property>
+    <property name="synchronous">true</property>
+    <property name="transactional">false</property>
+  </properties>
+  <preprocessingScript>// Modify the message variable below to pre process data
+return message;</preprocessingScript>
+  <postprocessingScript>// This script executes once after a message has been processed
+return;</postprocessingScript>
+  <deployScript>// This script executes once when the channel is deployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</deployScript>
+  <shutdownScript>// This script executes once when the channel is undeployed
+// You only have access to the globalMap and globalChannelMap here to persist data
+return;</shutdownScript>
+</channel>
